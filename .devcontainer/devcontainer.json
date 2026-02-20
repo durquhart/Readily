@@ -1,0 +1,54 @@
+{
+	"name": "Readily Android Development",
+	"build": {
+		"dockerfile": "Dockerfile",
+		"args": {
+			// Android SDK version
+			"ANDROID_SDK_VERSION": "9477386",
+			// Java version
+			"JAVA_VERSION": "17"
+		}
+	},
+	
+	// Features to add to the dev container. More info: https://containers.dev/features
+	"features": {
+		"ghcr.io/devcontainers/features/git:1": {},
+		"ghcr.io/devcontainers/features/github-cli:1": {}
+	},
+
+	// Configure tool-specific properties
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"vscjava.vscode-java-pack",
+				"vscjava.vscode-gradle",
+				"redhat.java",
+				"vscjava.vscode-java-debug",
+				"vscjava.vscode-java-test",
+				"vscjava.vscode-maven"
+			],
+			"settings": {
+				"java.configuration.detectJdksAtStart": true,
+				"java.import.gradle.enabled": true,
+				"java.import.gradle.wrapper.enabled": true,
+				"gradle.nestedProjects": true
+			}
+		}
+	},
+
+	// Use 'forwardPorts' to make a list of ports inside the container available locally
+	"forwardPorts": [5037, 8080, 8081],
+
+	// Use 'postCreateCommand' to run commands after the container is created
+	"postCreateCommand": "chmod +x ./gradlew && ./gradlew --version",
+
+	// Set environment variables
+	"remoteEnv": {
+		"ANDROID_HOME": "/opt/android-sdk",
+		"ANDROID_SDK_ROOT": "/opt/android-sdk",
+		"PATH": "${containerEnv:PATH}:/opt/android-sdk/cmdline-tools/latest/bin:/opt/android-sdk/platform-tools:/opt/android-sdk/build-tools/latest"
+	},
+
+	// Comment out to connect as root instead. More info: https://aka.ms/vscode-remote/containers/non-root
+	"remoteUser": "vscode"
+}
