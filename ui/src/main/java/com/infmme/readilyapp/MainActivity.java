@@ -28,7 +28,9 @@ public class MainActivity extends BaseActivity {
 		setContentView(R.layout.activity_main);
 		isAnybodyOutThere(this);
 
-		startService(createCheckerServiceIntent());
+		// StorageCheckerService disabled - Android 8.0+ background service restrictions
+		// TODO: Migrate to WorkManager or JobScheduler for background cleanup tasks
+		// startService(createCheckerServiceIntent());
 
 		// Crashlytics removed - consider migrating to Firebase Crashlytics if needed
 

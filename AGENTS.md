@@ -4,6 +4,8 @@
 
 Readily is an Android speed-reading application using RSVP (Rapid Serial Visual Presentation) technology. Users can read at speeds up to 1200 WPM by displaying one word at a time with optimized emphasis positioning.
 
+**Project Plan**: See [PLAN.md](PLAN.md) for high-level goals, current status, and roadmap.
+
 ## Code Style
 
 - **Language**: Java 17 (not Kotlin)
@@ -81,6 +83,8 @@ Readily is an Android speed-reading application using RSVP (Rapid Serial Visual 
 2. Before committing:
    - Run full test suite (or build + lint if no tests)
    - Check for compilation errors: `./gradlew build`
+   - Ensure PLAN.md, README.md and any other documentation is up to date
+   - Consider any revisions to AGENTS.md that may have avoided any corrections you recieved
    - Review changed files: `git status` and `git diff`
 3. Commit message format:
    - First line: Brief summary (50 chars max)
@@ -138,8 +142,15 @@ adb logcat -b main,system,crash -d > crash.txt
 
 **Screenshots and Recording**:
 ```bash
-# Capture screenshot (preferred method)
-adb exec-out screencap -p > screenshot.png
+# Capture screenshot (CORRECT method - exec-out can produce corrupted images)
+adb shell screencap -p /sdcard/screenshot.png
+adb pull /sdcard/screenshot.png ./screenshot.png
+
+# Alternative one-liner (but slower)
+adb shell screencap -p /sdcard/temp.png && adb pull /sdcard/temp.png screenshot.png
+
+# AVOID: This method often produces black/corrupted screenshots
+# adb exec-out screencap -p > screenshot.png  # DON'T USE
 
 # Record screen video (Ctrl+C to stop, max ~3 min)
 adb shell screenrecord /storage/emulated/0/Download/demo.mp4
@@ -181,6 +192,12 @@ adb pull /storage/emulated/0/Download/<remote> <local>
 
 ## Project Conventions
 
+**File Organization**:
+- `temp/` folder - Temporary debugging artifacts (screenshots, logs, APKs for testing)
+- This folder is gitignored and safe for agent-generated files
+- Use `temp/` for: logcat dumps, screenshots, screen recordings, test APKs, debugging reports
+- Clean up periodically to avoid clutter
+
 **Intent Extras & Constants**:
 - All constants defined in [Constants.java](ui/src/main/java/com/infmme/readilyapp/Constants.java)
 - Use `Constants.Preferences.*` for SharedPreferences keys
@@ -206,7 +223,6 @@ adb pull /storage/emulated/0/Download/<remote> <local>
 - `epublib` - EPUB file reading
 - `juniversalchardet` - character encoding detection
 - `daimajia/AndroidViewAnimations` - UI animations
-- Google Play Services Ads - monetization
 
 **File Format Support**:
 - `.txt` files via [TxtFileStorable](ui/src/main/java/com/infmme/readilyapp/readable/TxtFileStorable.java)
@@ -227,6 +243,5 @@ adb pull /storage/emulated/0/Download/<remote> <local>
 **Sensitive Areas**:
 - File access permissions required for reading user documents
 - Network access for fetching web content (NetStorable)
-- Ad SDK integration - Google Play Services Ads (update carefully to avoid breaking ads)
 
 **ProGuard**: Currently disabled in release builds (see [ui/build.gradle](ui/build.gradle))

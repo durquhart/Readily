@@ -9,7 +9,7 @@ import android.view.WindowManager;
 import com.infmme.readilyapp.util.BaseActivity;
 import com.infmme.readilyapp.util.OnSwipeTouchListener;
 
-public class ReceiverActivity extends BaseActivity implements /*FlurryAdListener,*/ ReaderFragment.ReaderListener {
+public class ReceiverActivity extends BaseActivity implements ReaderFragment.ReaderListener {
 
 	private static final String READER_FRAGMENT_TAG = "ReaSq!d99erFra{{1239gm..1ent1923";
 	private View contentView;

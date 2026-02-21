@@ -123,11 +123,23 @@ abstract public class Storable extends Readable {
 	}
 
 	public void save(Context context){
-		context.startService(putInsertionDataInIntent(new Intent(context, LastReadService.class)));
+		// Wrap in try-catch for Android 8.0+ background service restrictions
+		try {
+			context.startService(putInsertionDataInIntent(new Intent(context, LastReadService.class)));
+		} catch (IllegalStateException e) {
+			// Android 8.0+ doesn't allow background services - silently fail
+			// TODO: Migrate to WorkManager for reliable background tasks
+		}
 	}
 
 	public void delete(Context context){
-		context.startService(putDeletionDataInIntent(new Intent(context, LastReadService.class)));
+		// Wrap in try-catch for Android 8.0+ background service restrictions
+		try {
+			context.startService(putDeletionDataInIntent(new Intent(context, LastReadService.class)));
+		} catch (IllegalStateException e) {
+			// Android 8.0+ doesn't allow background services - silently fail
+			// TODO: Migrate to WorkManager for reliable background tasks
+		}
 	}
 
 	protected void makeHeader(){
