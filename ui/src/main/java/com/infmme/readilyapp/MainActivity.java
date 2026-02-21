@@ -6,11 +6,10 @@ import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.support.v4.app.FragmentManager;
+import androidx.fragment.app.FragmentManager;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.Toast;
-import com.crashlytics.android.Crashlytics;
 import com.infmme.readilyapp.instructions.InstructionsActivity;
 import com.infmme.readilyapp.readable.FileStorable;
 import com.infmme.readilyapp.readable.Readable;
@@ -31,7 +30,7 @@ public class MainActivity extends BaseActivity {
 
 		startService(createCheckerServiceIntent());
 
-		Crashlytics.start(this);
+		// Crashlytics removed - consider migrating to Firebase Crashlytics if needed
 
 		changeActionBarIcon();
 		startFileListFragment();
@@ -66,19 +65,15 @@ public class MainActivity extends BaseActivity {
 
 	@Override
 	public boolean onOptionsItemSelected(MenuItem item){
-		switch (item.getItemId()){
-			case R.id.action_settings:
-				startSettingsActivity();
-				break;
-			case R.id.action_clipboard:
-				getFromClipboard();
-				break;
-			case R.id.action_file:
-				getFromFile();
-				break;
-			case R.id.action_instructions:
-				InstructionsActivity.start(this);
-				break;
+		int itemId = item.getItemId();
+		if (itemId == R.id.action_settings) {
+			startSettingsActivity();
+		} else if (itemId == R.id.action_clipboard) {
+			getFromClipboard();
+		} else if (itemId == R.id.action_file) {
+			getFromFile();
+		} else if (itemId == R.id.action_instructions) {
+			InstructionsActivity.start(this);
 		}
 
 		return super.onOptionsItemSelected(item);

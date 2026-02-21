@@ -18,7 +18,7 @@ import android.preference.Preference;
 import android.preference.PreferenceActivity;
 import android.preference.PreferenceManager;
 import android.preference.PreferenceScreen;
-import android.support.v4.app.NavUtils;
+import androidx.core.app.NavUtils;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextUtils;
@@ -31,7 +31,6 @@ import android.widget.*;
 import com.infmme.readilyapp.Constants;
 import com.infmme.readilyapp.R;
 import com.infmme.readilyapp.ReceiverActivity;
-import org.jsoup.helper.StringUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,6 +38,19 @@ import java.util.List;
 public class SettingsActivity extends PreferenceActivity {
 
 	private int WPM;
+
+	// Helper method to check if string is numeric (replaces deprecated jsoup.helper.StringUtil)
+	private static boolean isNumeric(String str) {
+		if (str == null || str.isEmpty()) {
+			return false;
+		}
+		try {
+			Integer.parseInt(str);
+			return true;
+		} catch (NumberFormatException e) {
+			return false;
+		}
+	}
 
 	@Override
 	protected void onPostCreate(Bundle savedInstanceState) {
@@ -139,7 +151,7 @@ public class SettingsActivity extends PreferenceActivity {
 	}
 
 	private boolean changeTextViewSize(TextView text, String nSize){
-		return StringUtil.isNumeric(nSize) && changeTextViewSize(text, Integer.parseInt(nSize));
+		return isNumeric(nSize) && changeTextViewSize(text, Integer.parseInt(nSize));
 	}
 
 	private boolean changeTextViewSize(TextView text, int nSize){
@@ -297,7 +309,7 @@ public class SettingsActivity extends PreferenceActivity {
 											 @Override
 											 public void onClick(DialogInterface dialog, int which){
 												 int nWPM = 0;
-												 if (StringUtil.isNumeric(String.valueOf(editText.getText())))
+												 if (isNumeric(String.valueOf(editText.getText())))
 													 nWPM = Integer.parseInt(String.valueOf(editText.getText()));
 												 if (nWPM >= min && nWPM <= max)
 													 PreferenceManager.getDefaultSharedPreferences(context)
