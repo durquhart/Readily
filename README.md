@@ -6,6 +6,10 @@
 
 With this technology you can read up to 1200 words per minute instead of 220 when reading normally.
 
+###Fork Notes
+This is my 2026 fork of [Readily by Illia Syniuhin](https://github.com/syniuhin/Readily), which appears to have been abandoned in 2015.  My initial goal with this fork is leveraging AI tools to get this great piece of software building again.  If I'm feeling ambitious I may try to get it back into the App Store (as Illia's version is no longer available).
+
+
 ##Features
 
 ####Parser of a text:
