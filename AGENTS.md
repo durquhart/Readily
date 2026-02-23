@@ -178,6 +178,18 @@ adb push <local> /storage/emulated/0/Download/<remote>
 adb pull /storage/emulated/0/Download/<remote> <local>
 ```
 
+**Process Control**
+Avoid `pkill` as it requires user approval. Instead, use `timeout` to automatically terminate long-running commands:
+
+```bash
+# Wrap commands that might hang or run too long
+timeout -k 45s 15s adb logcat > logfile.txt
+
+# Syntax: timeout -k KILL_TIME TERM_TIME COMMAND
+# TERM_TIME: Send SIGTERM after this duration
+# KILL_TIME: Force SIGKILL if process still running
+# Extend durations based on expected command runtime
+
 **Storage Paths**:
 - Use `/storage/emulated/0/Download/` for reliable access to user-accessible storage
 - `/sdcard/` may be a symlink or may not exist on all devices

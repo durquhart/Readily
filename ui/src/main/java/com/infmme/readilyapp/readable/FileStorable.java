@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.text.TextUtils;
+import android.util.Log;
 import com.infmme.readilyapp.Constants;
 import com.ipaulpro.afilechooser.utils.FileUtils;
 import org.mozilla.universalchardet.UniversalDetector;
@@ -20,6 +21,7 @@ import java.util.List;
  */
 abstract public class FileStorable extends Storable {
 
+	private static final String TAG = "FileStorable";
 	public static final HashMap<String, Integer> extensionsMap = new HashMap<String, Integer>();
 	public static final int BUFFER_SIZE = 4096;
 	public static final int LAST_WORD_PREFIX_SIZE = 10;
@@ -65,14 +67,23 @@ abstract public class FileStorable extends Storable {
 	}
 
 	public static String takePath(Context context, String s){
-		String candidate = FileUtils.getPath(context, Uri.parse(s));
-		if (TextUtils.isEmpty(candidate)){ return s; }
+		Log.d(TAG, "takePath() input: " + s);
+		Uri uri = Uri.parse(s);
+		String candidate = FileUtils.getPath(context, uri);
+		Log.d(TAG, "Resolved path: " + candidate);
+		if (TextUtils.isEmpty(candidate)){ 
+			Log.d(TAG, "Path is empty, returning original: " + s);
+			return s; 
+		}
 		return candidate;
 	}
 
 	public static int getIntentType(String intentPath){
 		String extension = FileUtils.getExtension(intentPath);
-		if (isExtensionValid(extension)){ return extensionsMap.get(extension); }
+		if (isExtensionValid(extension)){ 
+			return extensionsMap.get(extension); 
+		}
+		Log.w(TAG, "Invalid or unsupported extension: " + extension);
 		return -1;
 	}
 

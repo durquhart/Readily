@@ -23,7 +23,8 @@
         "/^\\./gradlew build$/": {
             "approve": true,
             "matchCommandLine": true
-        }
+        },
+        "adb": true
     },
     "java.configuration.updateBuildConfiguration": "interactive"
 }

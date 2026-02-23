@@ -292,10 +292,21 @@ public class FileUtils {
             else if (isDownloadsDocument(uri)) {
 
                 final String id = DocumentsContract.getDocumentId(uri);
-                final Uri contentUri = ContentUris.withAppendedId(
-                        Uri.parse("content://downloads/public_downloads"), Long.valueOf(id));
-
-                return getDataColumn(context, contentUri, null, null);
+                
+                // Handle "raw:" document IDs (direct file paths)
+                if (id != null && id.startsWith("raw:")) {
+                    return id.substring(4); // Remove "raw:" prefix
+                }
+                
+                // Handle numeric document IDs
+                try {
+                    final Uri contentUri = ContentUris.withAppendedId(
+                            Uri.parse("content://downloads/public_downloads"), Long.valueOf(id));
+                    return getDataColumn(context, contentUri, null, null);
+                } catch (NumberFormatException e) {
+                    // If ID is not numeric, try using it as-is
+                    return id;
+                }
             }
             // MediaProvider
             else if (isMediaDocument(uri)) {
